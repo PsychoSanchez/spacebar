@@ -21,15 +21,21 @@ ssh -t -i ~/.ssh/berberry5 berberrypi5@192.168.2.78 'tmux attach -t ops'
 - Ghostty: `xterm-ghostty` terminfo installed in `~/.terminfo` on the Pi (2026-12-16) to fix `missing or unsuitable terminal`. Reinstall with `infocmp -x xterm-ghostty | ssh <pi> -- tic -x -`.
 - Harmless `setlocale: LC_CTYPE: cannot change locale (UTF-8)` warning comes from the Mac's `LC_CTYPE=UTF-8` being forwarded.
 
-## Current state (checked 2026-12-16)
+## Current state (after maintenance, 2026-12-16)
 
-- Raspberry Pi 5 Model B Rev 1.1, Debian 13 (trixie), kernel `6.12.47+rpt-rpi-2712`, page size 16K
-- 8 GB RAM (~3.1 GB available), 2 GB zram swap, 96 GB SD card (24% used)
-- 55.4 °C, `throttled=0x0`, uptime 17 days
-- 532 packages upgradable (per the existing apt cache)
-- Failed unit: `rpi-eeprom-update.service`
+- Raspberry Pi 5 Model B Rev 1.1, Debian 13 (trixie), kernel `6.18.65+rpt-rpi-2712`
+- Full upgrade done (531 upgraded, 49 new, removed `libcamera0.5` and `pcmanfm`), rebooted, 0 upgradable
+- Docker 29.10.2; 24 GB of 96 GB used; 56.5 °C, `throttled=0x0`
+- `rpi-eeprom-update.service` shows failed: the bootloader version is frozen (`FREEZE_VERSION=1`), so it skips the update. Left as is.
+- 25 packages are autoremovable (not removed)
 - No `ufw` or `fail2ban`
-- `tmux` 3.5a installed 2026-12-16; session `ops` created
+- MongoDB 8.x has startup problems on kernels 6.19+ (SERVER-125742); check before a future kernel upgrade
+- Pre-upgrade backup (Coolify DB and `.env`/SSH keys, Pi-hole, package list): `~/backups/pre-upgrade-20261216/` on the Pi and `~/backups/berberrypi5/` on the Mac. Contains secrets; keep out of this vault.
+
+## Coolify CLI
+
+- `coolify` 1.12.0 on the Mac, default context `berberrypi5` (`http://192.168.2.78:8000`). The API token stays in the CLI's own config.
+- Check with `coolify context verify` and `coolify resource list`.
 
 ## Running services
 

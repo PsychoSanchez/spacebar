@@ -28,7 +28,8 @@ tags: [memory, tasks]
 - [x] Prelive MongoDB reset to an empty database (data not needed).
 - [ ] Decide on database backups (Coolify has none) and pin the Mongo image instead of `mongo:latest`.
 - [ ] Check the unhealthy `gluetin-windscribe` container (port `8888`).
-- [ ] Apply pending updates (532) and check failed `rpi-eeprom-update.service`; reboot interrupts Pi-hole DNS.
+- [x] Full system upgrade and reboot (2026-12-16); `rpi-eeprom-update.service` fails only because the bootloader version is frozen.
+- [ ] Optional: `apt autoremove` (25 packages).
 - [ ] Review hardening: passwordless sudo, no firewall, many ports open on the LAN.
 - [ ] Enable memory cgroup: add `cgroup_enable=memory cgroup_memory=1` to `/boot/firmware/cmdline.txt` and reboot (interrupts Pi-hole DNS).
 - [x] Coolify API token: enable API access, create token at `/security/api-tokens` (`read`, `read:sensitive`, `deploy`), save to Bitwarden, add CLI context `berberrypi5` (see [[Coolify CLI]]), run `coolify context verify`.
