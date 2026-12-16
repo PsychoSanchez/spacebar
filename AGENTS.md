@@ -55,5 +55,6 @@ Before acting, read:
 - **Bitwarden MCP**: disabled by default in OpenCode (`"disabled": true`); when enabled, permission rules require approval for `bitwarden_list`/`bitwarden_get` and deny mutating tools. Do not store `BW_SESSION` in config.
 - **Bitwarden SSH agent**: `SSH_AUTH_SOCK` points to the Bitwarden desktop socket; private keys remain in Bitwarden. Plaintext keys still exist in `~/.ssh` unless removed later.
 - **OpenCode config**: `~/.config/opencode/opencode.json`; reloads live. `github` MCP uses PAT from env `GITHUB_PERSONAL_ACCESS_TOKEN` (exported in `~/.zshrc`; never copy secrets here); `bitwarden` and `playwright` are disabled. Changes to config outside this vault are not tracked in git — document them in `Workstation/OpenCode.md` if relevant.
+- **Cloudflare MCP**: project-scoped in `opencode.json` (OAuth). API calls ask for approval; show each change before making it.
 - **Claude Code**: user-scoped MCP servers live in `~/.claude.json` (`mcpServers`), per-project disable state in `projects.<path>.disabledMcpServers`. `github` MCP is configured disabled by default.
 - **No destructive changes without user confirmation**; prefer read-only discovery and verification first.

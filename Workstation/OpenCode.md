@@ -53,3 +53,10 @@ Effect observed: denied tools removed from live tool catalog; `bitwarden` MCP la
 
 - [[Bitwarden]]
 - [[Decisions]]
+
+## Project MCP: Cloudflare (this repo only)
+
+- `opencode.json` at the vault root: remote server `cloudflare` (`https://mcp.cloudflare.com/mcp`), OAuth; no token in the repo.
+- Permissions: `cloudflare_docs` and `cloudflare_search` allowed; everything else, including `cloudflare_execute` (all API calls, reads and writes), asks.
+- Sign in: `/mcps` → `cloudflare`. Grant only Tunnel, Access and DNS permissions.
+
