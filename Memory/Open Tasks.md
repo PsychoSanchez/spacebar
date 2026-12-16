@@ -26,7 +26,7 @@ tags: [memory, tasks]
 ## Raspberry Pi (local app runner)
 
 - [x] Delete Coolify leftovers.
-- [ ] Optional: remove the old Coolify deploy keys from the `bloq-planner` and `bolt-team-wrapped-2025` GitHub repos.
+- [x] Removed the old Coolify deploy keys on GitHub.
 - [x] Put Coolify behind Cloudflare Access, limit the webhook route, remove dead routes.
 - [ ] Confirm sign-in at `coolify.psychosanchez.com` with the emailed code.
 - [ ] Push-to-deploy: add GitHub repo webhooks pointing to `github-webhook.psychosanchez.com/webhooks/source/github/events/manual`.
