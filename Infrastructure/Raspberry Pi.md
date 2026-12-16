@@ -50,25 +50,7 @@ ssh -t -i ~/.ssh/berberry5 berberrypi5@192.168.2.78 'tmux attach -t ops'
 
 ## Problems found
 
-### gluetin-windscribe (fixed 2026-12-16)
-
-- The Dockerfile health check got `401` from Gluetun's control server; the VPN itself worked. Now uses `/gluetun-entrypoint healthcheck` and reports healthy.
-- Rollback image was removed by the 2026-12-16 cleanup; original Dockerfile in `~/backups/berberrypi5/` on the Mac (may contain keys).
-- HTTP proxy on `8888` has no password (LAN reachable).
-- **In use by `kaafix-rs`** (`GLUETUN_PROXY=http://gluetun.internal:8888`, open connection confirmed 2026-12-16). Do not stop it without checking.
-
-### Disabled services (2026-12-16)
-
-`lightdm` (no display attached; default target now `multi-user.target`), `cups`, `cups-browsed`, `bluetooth`, `ModemManager`, `nfs-blkmap`, `rpcbind`, `wayvnc-control`.
-
-Undo: `sudo systemctl enable --now <unit>`; desktop: `sudo systemctl set-default graphical.target && sudo systemctl enable --now lightdm`.
-
-### Exposure
-
-- 2026-12-16: scan from the VPS of the home IP found none of 17 tested TCP ports open.
-- Coolify `sslip.io` domains still use an old home IP (`79.244.152.125`; now `84.177.212.121`, dynamic).
-
-### Prelive MongoDB (diagnosed 2026-12-16)
+### Prelive MongoDB (history; app since deleted)
 
 - Cause: checksum failure in `WiredTiger.wt` (20 KB block at offset 69632). Not the 16K page size.
 - Data files last changed 2026-10-21; 12 collection files, ~350 KB in total.
@@ -93,11 +75,6 @@ Undo: `sudo systemctl enable --now <unit>`; desktop: `sudo systemctl set-default
 - [[Local Network]]
 - [[Contabo VPS]]
 
-## Stopped apps
-
-- 2026-12-16: `Prelive Bloq Planner` stopped at the user's request (app and MongoDB; volume kept). Start: `coolify app start jokoosssgow8c00osc00kok0`.
-- `docker stats` reports `0B` memory: per-container memory accounting is off, so use `ps` to compare memory use.
-
 ## Inventory (2026-12-16)
 
 Public routes are listed in [[Cloudflare]].
@@ -109,7 +86,6 @@ Public routes are listed in [[Cloudflare]].
 ## Cleanup (2026-12-16)
 
 - Removed: GitHub Actions runner (no workflow used it; GitHub drops the offline entry after 14 days), unused images, test container, old MongoDB files and repair archives. Freed 6.4 GB (16 GB used).
-- Stopped, **awaiting deletion** (CLI token has no delete permission): `invidious-stack`, `Prelive Bloq Planner`, `precious-puma` (bolt-wrapped-2025), standalone MongoDB.
+- Coolify leftovers deleted: 4 stopped resources, 3 empty projects, 2 unused deploy keys, 2 app networks. Left: `kaafix` and `pi-hole` projects.
 - Coolify database dump before cleanup: `~/backups/berberrypi5/coolify-db-before-cleanup-20261216.dump` on the Mac (contains secrets).
 - No Cloudflare CLI or MCP configured. Option: official API MCP server `https://mcp.cloudflare.com/mcp` (OAuth, selectable permissions).
-
