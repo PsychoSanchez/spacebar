@@ -29,7 +29,7 @@ tags: [memory, tasks]
 - [x] Removed the old Coolify deploy keys on GitHub.
 - [x] Put Coolify behind Cloudflare Access, limit the webhook route, remove dead routes.
 - [ ] Confirm sign-in at `coolify.psychosanchez.com` with the emailed code.
-- [ ] Push-to-deploy: add GitHub repo webhooks pointing to `github-webhook.psychosanchez.com/webhooks/source/github/events/manual`.
+- [x] Push-to-deploy for `kaafix` (webhook `726026174`, verified 2026-12-16).
 
 - [x] Prelive MongoDB reset to an empty database (data not needed).
 - [ ] Decide on database backups (Coolify has none) and pin the Mongo image instead of `mongo:latest`.

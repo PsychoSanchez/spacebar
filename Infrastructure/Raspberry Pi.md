@@ -80,7 +80,7 @@ ssh -t -i ~/.ssh/berberry5 berberrypi5@192.168.2.78 'tmux attach -t ops'
 Public routes are listed in [[Cloudflare]].
 
 - In use: Coolify, Pi-hole, `kaafix-rs` (depends on Gluetun, Dragonfly, MinIO).
-- `kaafix-rs` currently logs `MinIO client not initialized`. MinIO writes to `/miniodata` inside the container while the volume is mounted at `/data`, so its objects are lost on redeploy.
+- `kaafix-rs` reconnected to MinIO after the 2026-12-16 redeploy. MinIO writes to `/miniodata` inside the container while the volume is mounted at `/data`, so its objects are lost on redeploy.
 - GitHub runner: newest job log found is from 2025-12-05.
 
 ## Cleanup (2026-12-16)
@@ -89,3 +89,9 @@ Public routes are listed in [[Cloudflare]].
 - Coolify leftovers deleted: 4 stopped resources, 3 empty projects, 2 unused deploy keys, 2 app networks. Left: `kaafix` and `pi-hole` projects.
 - Coolify database dump before cleanup: `~/backups/berberrypi5/coolify-db-before-cleanup-20261216.dump` on the Mac (contains secrets).
 - No Cloudflare CLI or MCP configured. Option: official API MCP server `https://mcp.cloudflare.com/mcp` (OAuth, selectable permissions).
+
+## Push-to-deploy
+
+- `kaafix`: a push to `main` on GitHub → webhook `726026174` → `github-webhook.psychosanchez.com` → Coolify deploys `kaafix-rs`. The secret lives in Coolify and GitHub.
+- Verified 2026-12-16 with a GitHub test push: deployment finished, app healthy.
+
