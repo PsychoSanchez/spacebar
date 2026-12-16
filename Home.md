@@ -21,6 +21,7 @@ Operations memory vault: what we manage, what we changed, why, and what comes ne
 - [[Contabo VPS]] — `vmd188874` / `62.171.158.98` / `100.95.182.41`
 - [[Tailscale]] — tailnet devices, ACL/firewall exposure
 - [[Local Network]] — `192.168.2.0/24` host inventory
+- [[Cloudflare]] — zones, tunnels, Access
 - [[Raspberry Pi]] — `berberrypi5`, local self-hosted app runner
 - [[Dokploy Migration Plan]] — draft Coolify → Dokploy move for the Pi
 
