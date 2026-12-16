@@ -8,10 +8,18 @@ tags: [workstation, claude, mcp]
 
 ## Version and config
 
-- CLI: `claude 2.1.348` (Claude Code), binary `~/.local/bin/claude`
+- CLI: `claude 2.1.350` (Claude Code), binary `~/.local/bin/claude` (symlink to `~/.local/share/claude/versions/2.1.350`)
 - Main config: `~/.claude.json` (user-scoped MCP servers under `mcpServers`; per-project state under `projects.<path>`)
 - Settings: `~/.claude/settings.json`
 - Backup made before editing: `~/.claude.json.bak-spaceber`
+- Auth: Claude.ai subscription (plan `pro`, `authProvider: firstParty`), verified with `claude auth status` on 2026-12-16.
+
+## Auth routing warning (opencode-console)
+
+- On 2026-12-16 at 18:47 the `opencode-console` installer rewrote `~/.claude/settings.json` to route Claude Code through OpenCode API billing: `env.ANTHROPIC_BASE_URL=https://opencode.ai/inference/anthropic`, `ANTHROPIC_DEFAULT_*_MODEL`, `OPENCODE_CONSOLE_HARNESS`, `apiKeyHelper` calling `opencode-console token`, `modelPicker`, plus `opencode-console hook claude-code` hooks (PreToolUse, UserPromptSubmit, UserPromptExpansion, SessionStart).
+- Reverted by restoring the clean settings from `~/.claude/settings.json.opencode-console.bak` (only `enabledPlugins`, `effortLevel`, `tui`). Hijacked copy kept at `~/.claude/settings.json.opencode-hijacked.bak`.
+- Do **not** keep OpenCode base URL / API key helper / hooks in Claude Code settings unless intentionally billing through OpenCode. Running `opencode-console` again may reapply them.
+- Quick check: `claude auth status` should report `"authMethod": "claude.ai"` and no `env.ANTHROPIC_BASE_URL` in settings.
 
 ## MCP servers
 
