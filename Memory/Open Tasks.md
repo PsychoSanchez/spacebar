@@ -1,0 +1,29 @@
+---
+type: memory
+created: 2026-12-16
+tags: [memory, tasks]
+---
+
+# Open Tasks
+
+## Bitwarden
+
+- [ ] Run `bw login` interactively (email, master password, 2FA) — CLI was `unauthenticated` at vault creation.
+- [ ] Verify MCP end-to-end after login: enable `bitwarden` server (`disabled: false` or remove flag), call `status`, then `unlock` (native macOS dialog), test `list`/`get` with approval prompt. Re-disable afterwards if desired.
+- [ ] Optional: create separate Bitwarden account/profile via `BITWARDENCLI_APPDATA_DIR` for true per-item allowlisting.
+- [ ] Optional: test SSH via Bitwarden agent, add `~/.ssh/config` per-host entries with `IdentityFile` pointing to `.pub` + `IdentitiesOnly yes`, then remove plaintext private keys from `~/.ssh`.
+
+## Local network
+
+- [ ] Optional fingerprint of unidentified hosts `192.168.2.40`, `.83`, `.97`, `.98`.
+- [ ] Re-check ARP-cached non-responders `.81`, `.87`, `.102` (may be sleeping/ICMP-blocked).
+
+## VPS
+
+- [ ] Confirm whether host-level `mongod` (running alongside Docker MongoDB) is intentional/needed.
+- [ ] Optional: Tailnet Lock for coordination-server trust.
+
+## OpenCode
+
+- [ ] Optional: migrate legacy config keys (`agent`, `provider`, `subagent_depth`) to V2 shapes if desired; currently preserved as-is.
+- [ ] Decide whether `bitwarden` MCP should stay disabled by default (currently yes).

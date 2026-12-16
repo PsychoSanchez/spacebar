@@ -1,0 +1,51 @@
+---
+type: workstation
+created: 2026-12-16
+tags: [workstation, opencode, tools]
+---
+
+# OpenCode
+
+## Version and config
+
+- CLI: `opencode v2.5.1`
+- Global config: `~/.config/opencode/opencode.json`
+- CLI/TUI config: `~/.config/opencode/cli.json`
+- Config reloads live; `/reload` forces full reload. No restart needed after config edits.
+
+## Default model
+
+- `model`: `opencode-go/deepseek-v4.1-flash`
+- Displayed as **OpenCode Go DeepSeek V4.1 Flash 1214** (provider `opencode-go`).
+- Previous default was local `bonsaimlx/bonsai2`.
+- Other local providers preserved in config: `bonsaimlx`, `omlx`, `ollama`. (Config contains a local oMLX API key — do not copy config contents into this vault.)
+
+## MCP servers
+
+| Server | Status | Notes |
+|---|---|---|
+| `bitwarden` | disabled | `/opt/homebrew/bin/npx -y @bitwarden/mcp-server@2026.7.0`; has `"disabled": true` |
+| `playwright` | disabled | `npx @playwright/mcp@latest`; `"disabled": true` |
+
+- Both can be enabled by setting `"disabled": false` or removing the field.
+- Bitwarden MCP was verified connected (59 tools) before being disabled.
+
+## Permissions (added 2026-12-16)
+
+Global `permissions` array for Bitwarden (last matching rule wins):
+
+- Deny `bitwarden_*`
+- Allow: `bitwarden_status`, `bitwarden_unlock`, `bitwarden_lock`, `bitwarden_sync`, `bitwarden_generate`
+- Ask: `bitwarden_list`, `bitwarden_get`
+
+Effect observed: denied tools removed from live tool catalog; `bitwarden` MCP later disabled entirely by default.
+
+## Pre-existing config
+
+- Existing keys preserved untouched: `agent` (disable explore, restrict build task), `subagent_depth: 1`, local provider definitions, `mcp.servers`.
+- These are V1-style fields still accepted in V2; migration optional (see [[Open Tasks]]).
+
+## Related
+
+- [[Bitwarden]]
+- [[Decisions]]

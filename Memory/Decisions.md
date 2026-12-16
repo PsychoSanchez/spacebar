@@ -1,0 +1,43 @@
+---
+type: memory
+created: 2026-12-16
+tags: [memory, decisions]
+---
+
+# Decisions
+
+## 2026-12-16
+
+### Managed Tailscale instead of Headscale on the VPS itself
+- **Decision:** Use Tailscale's hosted control plane with the client on the VPS and Mac.
+- **Why:** Data plane is peer-to-peer WireGuard; only coordination/DERP is in the cloud. Running a control server on the VPS it protects creates a circular dependency, no HA, larger blast radius, and extra maintenance (certs, DB, upgrades, feature gaps). Direct connection was confirmed.
+- **When to revisit:** If third-party independence is needed, use Tailnet Lock or Headscale on a *separate* host, not on the VPS itself.
+
+### Close public SSH; allow only tailscale0
+- **Decision:** Delete UFW `22/tcp` rules; allow all traffic on `tailscale0`; set `X11Forwarding no`.
+- **Why:** SSH is reachable only over the tailnet; pubkey-only + root disabled + fail2ban remain. Verified public port 22 times out from the Mac while tailnet SSH works.
+- **Risk/fallback:** Contabo VNC console if Tailscale fails.
+
+### `cloudflared` restart policy
+- **Decision:** `docker update --restart unless-stopped cloudflared`.
+- **Why:** It was found exited for ~2 months with policy `no`; app and MongoDB were `always`. After reboot all three containers auto-started.
+
+### OpenCode default model
+- **Decision:** `model` = `opencode-go/deepseek-v4.1-flash` (displayed as OpenCode Go DeepSeek V4.1 Flash 1214).
+- **Why:** User requested default; previous default was local `bonsaimlx/bonsai2`. Other local providers preserved.
+
+### MCP servers disabled by default in OpenCode
+- **Decision:** `playwright` and `bitwarden` MCP server entries have `"disabled": true`.
+- **Why:** Playwright unnecessary by default; Bitwarden vault exposure should be opt-in. Configuration and permission rules remain ready.
+
+### Bitwarden MCP pinned and permission-gated
+- **Decision:** Pin `@bitwarden/mcp-server@2026.7.0`; no `BW_SESSION` stored in config; native macOS dialog unlock; global permission rules deny all Bitwarden tools except status/unlock/lock/sync/generate (allow) and list/get (ask).
+- **Why:** Official server has no read-only mode/per-item allowlist; tool-level policy gives a human gate. For true item-level scoping use a separate Bitwarden account/profile via `BITWARDENCLI_APPDATA_DIR`.
+
+### Bitwarden SSH agent over plaintext key files
+- **Decision:** Export `SSH_AUTH_SOCK` to Bitwarden desktop app socket in `~/.zshrc` and `launchctl setenv`.
+- **Why:** Vault already holds 4 SSH keys and desktop app agent is enabled; keys stay in Bitwarden. Plaintext `~/.ssh` keys were left untouched pending confirmation.
+
+### Vault memory structure
+- **Decision:** Git-tracked Obsidian vault at `~/projects/spaceber` with `Memory/`, `Journal/`, `Infrastructure/`, `Workstation/`, `Templates/`; ignore `.obsidian/workspace.json`.
+- **Why:** Organised, linkable operational memory; UI state is machine-local and shouldn't cause git noise.
