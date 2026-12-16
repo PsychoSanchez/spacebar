@@ -27,3 +27,8 @@ tags: [memory, tasks]
 
 - [ ] Optional: migrate legacy config keys (`agent`, `provider`, `subagent_depth`) to V2 shapes if desired; currently preserved as-is.
 - [ ] Decide whether `bitwarden` MCP should stay disabled by default (currently yes).
+
+## Claude Code
+
+- [ ] If enabling `github` MCP: supply a GitHub PAT header (`Authorization: Bearer <PAT>`) or local Docker GitHub MCP server with token; hosted endpoint does not support Claude Code's OAuth/DCR. Currently left without auth and disabled.
+- [ ] For any new Claude Code project, disable `github` via `/mcp` or add to that project's `disabledMcpServers` if it should stay off.

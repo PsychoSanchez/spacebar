@@ -41,3 +41,8 @@ tags: [memory, decisions]
 ### Vault memory structure
 - **Decision:** Git-tracked Obsidian vault at `~/projects/spaceber` with `Memory/`, `Journal/`, `Infrastructure/`, `Workstation/`, `Templates/`; ignore `.obsidian/workspace.json`.
 - **Why:** Organised, linkable operational memory; UI state is machine-local and shouldn't cause git noise.
+
+### GitHub MCP in Claude Code disabled by default
+- **Decision:** Add user-scoped HTTP MCP `github` at `https://api.githubcopilot.com/mcp/`, list `github` in `disabledMcpServers` for all known Claude Code projects (including `spaceber`).
+- **Why:** User requested disabled-by-default; Claude Code's disable toggle is per project in `~/.claude.json`, so all known projects were updated. GitHub hosted MCP needs a PAT header (no DCR/OAuth support in Claude Code); auth can be added when enabling.
+- **Caveat:** New projects not yet in `~/.claude.json` start enabled; disable via `/mcp` there.

@@ -25,7 +25,9 @@ Operations memory vault: what we manage, what we changed, why, and what comes ne
 ## Workstation
 
 - [[OpenCode]] — model, MCP servers, permissions
+- [[Claude]] — Claude Code MCP configuration
 - [[Bitwarden]] — CLI, MCP, SSH agent
+- [[AGENTS]] — workspace instructions for AI agents
 
 ## Quick access
 
