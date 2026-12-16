@@ -10,6 +10,7 @@ It is not an application codebase. The work here is to **keep operational knowle
 
 Current focus (as of 2026-12-16):
 
+- Configuring the Raspberry Pi `berberrypi5` (`192.168.2.78`) as the local self-hosted app runner; use its tmux session `ops` (see [[Raspberry Pi]]).
 - Operating and hardening the Contabo VPS (`vmd188874`, public `62.171.158.98`, tailnet `100.95.182.41`) — SSH is tailnet-only, `cloudflared` tunnel runs the `lego-planner-app` site.
 - Maintaining the Tailscale tailnet between the VPS and the MacBook Pro; managing UFW/fail2ban/SSH config.
 - Configuring the local workstation: OpenCode default model `opencode-go/deepseek-v4.1-flash`, MCP servers (Bitwarden and Playwright disabled; GitHub enabled via PAT env `GITHUB_PERSONAL_ACCESS_TOKEN`), and Claude Code (GitHub MCP disabled by default).
