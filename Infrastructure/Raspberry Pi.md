@@ -18,6 +18,8 @@ ssh -t -i ~/.ssh/berberry5 berberrypi5@192.168.2.78 'tmux attach -t ops'
 - LAN only; Tailscale is not installed.
 - User `berberrypi5` has **passwordless sudo** and is in the `docker` group.
 - Private key `~/.ssh/berberry5` has no passphrase.
+- Ghostty: `xterm-ghostty` terminfo installed in `~/.terminfo` on the Pi (2026-12-16) to fix `missing or unsuitable terminal`. Reinstall with `infocmp -x xterm-ghostty | ssh <pi> -- tic -x -`.
+- Harmless `setlocale: LC_CTYPE: cannot change locale (UTF-8)` warning comes from the Mac's `LC_CTYPE=UTF-8` being forwarded.
 
 ## Current state (checked 2026-12-16)
 
