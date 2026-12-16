@@ -33,7 +33,8 @@ tags: [memory, tasks]
 - [ ] Fix stale `sslip.io` domains in Coolify.
 - [x] Full system upgrade and reboot (2026-12-16); `rpi-eeprom-update.service` fails only because the bootloader version is frozen.
 - [ ] Optional: `apt autoremove` (25 packages).
-- [ ] Hardening (LAN only): decide on SSH key-only login, unused services, proxy password; passwordless sudo, no firewall.
+- [x] Turn off unused services on the Pi.
+- [ ] Hardening (LAN only): decide on SSH key-only login and proxy password; passwordless sudo, no firewall.
 - [ ] Enable memory cgroup: add `cgroup_enable=memory cgroup_memory=1` to `/boot/firmware/cmdline.txt` and reboot (interrupts Pi-hole DNS).
 - [x] Coolify API token: enable API access, create token at `/security/api-tokens` (`read`, `read:sensitive`, `deploy`), save to Bitwarden, add CLI context `berberrypi5` (see [[Coolify CLI]]), run `coolify context verify`.
 - [x] Fill the gaps in [[Dokploy Migration Plan]] via the CLI (git sources, env var names, health checks).

@@ -54,6 +54,13 @@ ssh -t -i ~/.ssh/berberry5 berberrypi5@192.168.2.78 'tmux attach -t ops'
 - The Dockerfile health check got `401` from Gluetun's control server; the VPN itself worked. Now uses `/gluetun-entrypoint healthcheck` and reports healthy.
 - Rollback: image tag `gluetun-windscribe:pre-healthcheck-fix`; original Dockerfile in `~/backups/berberrypi5/` on the Mac (may contain keys).
 - HTTP proxy on `8888` has no password (LAN reachable).
+- **In use by `kaafix-rs`** (`GLUETUN_PROXY=http://gluetun.internal:8888`, open connection confirmed 2026-12-16). Do not stop it without checking.
+
+### Disabled services (2026-12-16)
+
+`lightdm` (no display attached; default target now `multi-user.target`), `cups`, `cups-browsed`, `bluetooth`, `ModemManager`, `nfs-blkmap`, `rpcbind`, `wayvnc-control`.
+
+Undo: `sudo systemctl enable --now <unit>`; desktop: `sudo systemctl set-default graphical.target && sudo systemctl enable --now lightdm`.
 
 ### Exposure
 
