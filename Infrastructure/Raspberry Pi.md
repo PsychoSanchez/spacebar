@@ -17,7 +17,9 @@ ssh -t -i ~/.ssh/berberry5 berberrypi5@192.168.2.78 'tmux attach -t ops'
 
 - Tailscale 1.106.6 (installed 2026-12-16): `100.123.58.31`, `--accept-dns=false` (the Pi runs Pi-hole), node key expires 2027-06-14.
 - Over the tailnet: `ssh -o HostKeyAlias=192.168.2.78 -i ~/.ssh/berberry5 berberrypi5@100.123.58.31`
-- SSH password login is still enabled.
+- SSH is **key-only** since 2026-12-16 (`/etc/ssh/sshd_config.d/00-spaceber-hardening.conf`); `root` is key-only for Coolify. Console login still takes a password.
+- Bitwarden SSH agent key `berberrypi5` verified, so `ssh berberrypi5@192.168.2.78` works without `-i`.
+- A second key in `~berberrypi5/.ssh/authorized_keys` (`SHA256:VJkU+mwVL9euWkBztcaapdaFyStHLdtDZMUgVqVa7q8`, no comment) is of unknown origin.
 - User `berberrypi5` has **passwordless sudo** and is in the `docker` group.
 - Private key `~/.ssh/berberry5` has no passphrase.
 - Ghostty: `xterm-ghostty` terminfo installed in `~/.terminfo` on the Pi (2026-12-16) to fix `missing or unsuitable terminal`. Reinstall with `infocmp -x xterm-ghostty | ssh <pi> -- tic -x -`.
