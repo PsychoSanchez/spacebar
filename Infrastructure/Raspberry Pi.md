@@ -93,3 +93,9 @@ Undo: `sudo systemctl enable --now <unit>`; desktop: `sudo systemctl set-default
 
 - [[Local Network]]
 - [[Contabo VPS]]
+
+## Stopped apps
+
+- 2026-12-16: `Prelive Bloq Planner` stopped at the user's request (app and MongoDB; volume kept). Start: `coolify app start jokoosssgow8c00osc00kok0`.
+- `docker stats` reports `0B` memory: per-container memory accounting is off, so use `ps` to compare memory use.
+
