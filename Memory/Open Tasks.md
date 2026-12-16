@@ -35,7 +35,7 @@ tags: [memory, tasks]
 - [ ] Optional: `apt autoremove` (25 packages).
 - [x] Turn off unused services on the Pi.
 - [x] SSH key-only login on the Pi (Bitwarden key verified).
-- [ ] Identify or remove the unknown second SSH key on the Pi.
+- [x] Removed the unknown second SSH key on the Pi.
 - [ ] Hardening (LAN only): proxy password, passwordless sudo, no firewall.
 - [ ] Enable memory cgroup: add `cgroup_enable=memory cgroup_memory=1` to `/boot/firmware/cmdline.txt` and reboot (interrupts Pi-hole DNS).
 - [x] Coolify API token: enable API access, create token at `/security/api-tokens` (`read`, `read:sensitive`, `deploy`), save to Bitwarden, add CLI context `berberrypi5` (see [[Coolify CLI]]), run `coolify context verify`.
