@@ -47,6 +47,6 @@ tags: [memory, decisions]
 - **Why:** User requested disabled-by-default; Claude Code's disable toggle is per project in `~/.claude.json`, so all known projects were updated. GitHub hosted MCP needs a PAT header (no DCR/OAuth support in Claude Code); auth can be added when enabling.
 - **Caveat:** New projects not yet in `~/.claude.json` start enabled; disable via `/mcp` there.
 
-### GitHub MCP in OpenCode disabled pending PAT
-- **Decision:** Add global OpenCode remote MCP `github` (`https://api.githubcopilot.com/mcp/`, `oauth: false`, PAT from `{env:GITHUB_PERSONAL_ACCESS_TOKEN}`, `"disabled": true`).
-- **Why:** GitHub hosted endpoint rejects OAuth/DCR in OpenCode; PAT required. No token available at setup time, so default disabled to avoid failed server attempts and tool-catalog noise. Enable after setting env var and restarting OpenCode service.
+### GitHub MCP in OpenCode via file-backed PAT
+- **Decision:** Global OpenCode remote MCP `github` (`https://api.githubcopilot.com/mcp/`, `oauth: false`) uses header `Authorization: Bearer {file:~/.config/opencode/secrets/github_pat}`; enabled and connected.
+- **Why:** GitHub hosted endpoint rejects OAuth/DCR in OpenCode; PAT required. `{env:GITHUB_PERSONAL_ACCESS_TOKEN}` failed because the running OpenCode service didn't inherit the shell env from `~/.zshrc`; `{file:...}` is read on config load and works without restarting the service. Secret file is mode `0600` outside the vault.

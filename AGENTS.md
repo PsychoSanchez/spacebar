@@ -12,7 +12,7 @@ Current focus (as of 2026-12-16):
 
 - Operating and hardening the Contabo VPS (`vmd188874`, public `62.171.158.98`, tailnet `100.95.182.41`) — SSH is tailnet-only, `cloudflared` tunnel runs the `lego-planner-app` site.
 - Maintaining the Tailscale tailnet between the VPS and the MacBook Pro; managing UFW/fail2ban/SSH config.
-- Configuring the local workstation: OpenCode default model `opencode-go/deepseek-v4.1-flash`, MCP servers (Bitwarden, Playwright, and GitHub currently disabled by default), and Claude Code (GitHub MCP disabled by default).
+- Configuring the local workstation: OpenCode default model `opencode-go/deepseek-v4.1-flash`, MCP servers (Bitwarden and Playwright disabled; GitHub connected via file-backed PAT), and Claude Code (GitHub MCP disabled by default).
 - Bitwarden: CLI installed, desktop SSH agent active with 4 vault keys; CLI login and MCP end-to-end verification still pending (see [[Open Tasks]]).
 - Keeping this vault as the single source of truth for what was done, why, and what remains.
 
@@ -53,6 +53,6 @@ Before acting, read:
 - **VPS access**: use Tailscale (`ssh -i ~/.ssh/blinked blinked@100.95.182.41`). Public port 22 is intentionally closed. Prefer the shared tmux session `ops` for sudo work; the user types passwords directly in the pane and the agent should not capture output while a password is being entered.
 - **Bitwarden MCP**: disabled by default in OpenCode (`"disabled": true`); when enabled, permission rules require approval for `bitwarden_list`/`bitwarden_get` and deny mutating tools. Do not store `BW_SESSION` in config.
 - **Bitwarden SSH agent**: `SSH_AUTH_SOCK` points to the Bitwarden desktop socket; private keys remain in Bitwarden. Plaintext keys still exist in `~/.ssh` unless removed later.
-- **OpenCode config**: `~/.config/opencode/opencode.json`; reloads live. `github` MCP is disabled pending a PAT in `GITHUB_PERSONAL_ACCESS_TOKEN`; `bitwarden` and `playwright` are also disabled. Changes to config outside this vault are not tracked in git — document them in `Workstation/OpenCode.md` if relevant.
+- **OpenCode config**: `~/.config/opencode/opencode.json`; reloads live. `github` MCP is connected using a PAT stored in `~/.config/opencode/secrets/github_pat` (outside vault; never copy it here); `bitwarden` and `playwright` are disabled. Changes to config outside this vault are not tracked in git — document them in `Workstation/OpenCode.md` if relevant.
 - **Claude Code**: user-scoped MCP servers live in `~/.claude.json` (`mcpServers`), per-project disable state in `projects.<path>.disabledMcpServers`. `github` MCP is configured disabled by default.
 - **No destructive changes without user confirmation**; prefer read-only discovery and verification first.

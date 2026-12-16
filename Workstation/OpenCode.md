@@ -26,18 +26,13 @@ tags: [workstation, opencode, tools]
 |---|---|---|
 | `bitwarden` | disabled | `/opt/homebrew/bin/npx -y @bitwarden/mcp-server@2026.7.0`; has `"disabled": true` |
 | `playwright` | disabled | `npx @playwright/mcp@latest`; `"disabled": true` |
-| `github` | disabled | remote `https://api.githubcopilot.com/mcp/`, `oauth: false`, header `Authorization: Bearer {env:GITHUB_PERSONAL_ACCESS_TOKEN}`, `"disabled": true` |
+| `github` | connected | remote `https://api.githubcopilot.com/mcp/`, `oauth: false`, header `Authorization: Bearer {file:~/.config/opencode/secrets/github_pat}`; 49 tools exposed |
 
-- All can be enabled by setting `"disabled": false` or removing the field.
 - Bitwarden MCP was verified connected (59 tools) before being disabled.
-- GitHub added 2026-12-16; waiting for a GitHub PAT in env `GITHUB_PERSONAL_ACCESS_TOKEN` (hosted endpoint does not support DCR/OAuth in OpenCode; GitHub's install guide recommends PAT + `oauth: false`). To enable:
-
-```bash
-export GITHUB_PERSONAL_ACCESS_TOKEN=<PAT>
-opencode service restart   # ensure env is visible to service
-# then set github "disabled": false in opencode.json
-```
-
+- GitHub added 2026-12-16 with `opencode mcp add --global --url https://api.githubcopilot.com/mcp/ --header 'Authorization=Bearer {env:GITHUB_PERSONAL_ACCESS_TOKEN}'`, then adjusted to PAT from secret file.
+- Hosted GitHub endpoint does not support DCR/OAuth in OpenCode; PAT auth required (`oauth: false`).
+- **Env interpolation issue:** initial `{env:GITHUB_PERSONAL_ACCESS_TOKEN}` failed with HTTP 400 `Authorization header is badly formatted` because the running OpenCode service did not inherit the shell env var (token was added to `~/.zshrc` after the TUI/service started; service env cache). Fixed by storing PAT in `~/.config/opencode/secrets/github_pat` (mode `0600`, dir `0700`, 40 bytes, no trailing newline) and referencing `{file:~/.config/opencode/secrets/github_pat}`. PAT is also exported in `~/.zshrc` line 15 for CLI use.
+- `opencode mcp list` verified: `✓ github connected`.
 - Optional: limit GitHub toolsets via `X-MCP-Toolsets` header to reduce context/tool count (e.g. `repos,issues,pull_requests`).
 
 ## Permissions (added 2026-12-16)

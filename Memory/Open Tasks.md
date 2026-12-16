@@ -27,7 +27,7 @@ tags: [memory, tasks]
 
 - [ ] Optional: migrate legacy config keys (`agent`, `provider`, `subagent_depth`) to V2 shapes if desired; currently preserved as-is.
 - [ ] Decide whether `bitwarden` MCP should stay disabled by default (currently yes).
-- [ ] Provide GitHub PAT in `GITHUB_PERSONAL_ACCESS_TOKEN` env, restart OpenCode service, set `github` `"disabled": false`; verify `opencode mcp list` and test repo/PR tools. (Alternatively start Colima/Docker and use GitHub's local MCP server with browser OAuth.)
+- [x] GitHub MCP configured and connected in OpenCode using file-backed PAT (`~/.config/opencode/secrets/github_pat`); verified `✓ github connected` (49 tools).
 
 ## Claude Code
 
