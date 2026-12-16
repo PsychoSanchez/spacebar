@@ -22,12 +22,14 @@ Operations memory vault: what we manage, what we changed, why, and what comes ne
 - [[Tailscale]] — tailnet devices, ACL/firewall exposure
 - [[Local Network]] — `192.168.2.0/24` host inventory
 - [[Raspberry Pi]] — `berberrypi5`, local self-hosted app runner
+- [[Dokploy Migration Plan]] — draft Coolify → Dokploy move for the Pi
 
 ## Workstation
 
 - [[OpenCode]] — model, MCP servers, permissions
 - [[Claude]] — Claude Code MCP configuration
 - [[Bitwarden]] — CLI, MCP, SSH agent
+- [[Coolify CLI]] — `coolify` CLI for the Pi's Coolify API
 - [[AGENTS]] — workspace instructions for AI agents
 
 ## Quick access

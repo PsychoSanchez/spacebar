@@ -55,7 +55,17 @@ ssh -t -i ~/.ssh/berberry5 berberrypi5@192.168.2.78 'tmux attach -t ops'
 - Repair copy volume removed. Old archives and `corrupt-20261216/` can be deleted when no longer wanted.
 - Coolify has no scheduled database backups.
 
+## Agent access and migration
+
+- Coolify API reachable at `http://192.168.2.78:8000/api` (health `OK`); managed from the Mac with [[Coolify CLI]] (token pending).
+- Memory cgroup is **disabled** (`cmdline.txt` lacks `cgroup_enable=memory`), so `docker stats` shows `0B` for all containers.
+- Measured 2026-12-16: Coolify stack ~0.6–0.8 GB RSS; largest process is the Next.js app (~1.4 GB). Swap in use (~600 MB).
+- Full resource inventory and a draft move to Dokploy: [[Dokploy Migration Plan]].
+
 ## Related
+
+- [[Coolify CLI]]
+- [[Dokploy Migration Plan]]
 
 - [[Local Network]]
 - [[Contabo VPS]]

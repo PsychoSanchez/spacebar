@@ -50,3 +50,7 @@ tags: [memory, decisions]
 ### GitHub MCP in OpenCode uses env-injected PAT
 - **Decision:** Global OpenCode remote MCP `github` (`https://api.githubcopilot.com/mcp/`, `oauth: false`) uses header `Authorization: Bearer {env:GITHUB_PERSONAL_ACCESS_TOKEN}`, with PAT exported in `~/.zshrc`; enabled (no `disabled` flag).
 - **Why:** GitHub hosted endpoint rejects OAuth/DCR in OpenCode; PAT required. The initial failure was the running OpenCode service not inheriting env added later; a temporary file-backed secret fixed it for the current process, but user preferred env-based auth and will restart OpenCode so the new service inherits the PAT. Temporary `~/.config/opencode/secrets/github_pat` removed.
+
+### Keep Coolify on the Pi for now; agent access via coolify-cli
+- **Decision (2026-12-16):** Do not switch to Dokploy yet. Install the official `coolify-cli` (Homebrew tap `coollabsio/coolify-cli`) for agent-driven handling; draft a Dokploy migration plan as an option.
+- **Why:** Dokploy (Next.js + Postgres + Redis + Traefik, Swarm) has about the same idle footprint as Coolify (~0.6–0.8 GB measured), so switching saves no resources; migration is fully manual. The biggest memory user is an app (~1.4 GB Next.js). Rust options considered: Komodo (needs Mongo/FerretDB) and Kamal (CLI-only, Ruby + Go proxy) — kept as alternatives.

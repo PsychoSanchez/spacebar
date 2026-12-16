@@ -30,6 +30,11 @@ tags: [memory, tasks]
 - [ ] Check the unhealthy `gluetin-windscribe` container (port `8888`).
 - [ ] Apply pending updates (532) and check failed `rpi-eeprom-update.service`; reboot interrupts Pi-hole DNS.
 - [ ] Review hardening: passwordless sudo, no firewall, many ports open on the LAN.
+- [ ] Enable memory cgroup: add `cgroup_enable=memory cgroup_memory=1` to `/boot/firmware/cmdline.txt` and reboot (interrupts Pi-hole DNS).
+- [ ] Coolify API token: enable API access, create token at `/security/api-tokens` (`read`, `read:sensitive`, `deploy`), save to Bitwarden, add CLI context `berberrypi5` (see [[Coolify CLI]]), run `coolify context verify`.
+- [ ] Fill the gaps in [[Dokploy Migration Plan]] via the CLI (git sources, env vars, health checks); check Cloudflare tunnel hostname → port mapping.
+- [ ] Decide on migrating to Dokploy (go/no-go gate in [[Dokploy Migration Plan]]).
+- [ ] Stop publishing MongoDB `27017` and Traefik dashboard `8080` to the LAN.
 - [ ] Close the old `ops` tmux session on the VPS (blocked: tailnet SSH timed out from the Mac).
 
 ## OpenCode
