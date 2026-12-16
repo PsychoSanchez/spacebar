@@ -43,3 +43,7 @@ sudo ufw allow in on tailscale0
 
 - Tailnet Lock to reduce trust in the hosted coordination server.
 - Custom DERP only if relay sovereignty is needed.
+
+## Added 2026-12-16
+
+- `berberrypi5`: `100.123.58.31`, `--accept-dns=false`, see [[Raspberry Pi]].

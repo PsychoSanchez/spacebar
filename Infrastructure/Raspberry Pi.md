@@ -15,7 +15,9 @@ ssh -i ~/.ssh/berberry5 berberrypi5@192.168.2.78
 ssh -t -i ~/.ssh/berberry5 berberrypi5@192.168.2.78 'tmux attach -t ops'
 ```
 
-- LAN only; Tailscale is not installed.
+- Tailscale 1.106.6 (installed 2026-12-16): `100.123.58.31`, `--accept-dns=false` (the Pi runs Pi-hole), node key expires 2027-06-14.
+- Over the tailnet: `ssh -o HostKeyAlias=192.168.2.78 -i ~/.ssh/berberry5 berberrypi5@100.123.58.31`
+- SSH password login is still enabled.
 - User `berberrypi5` has **passwordless sudo** and is in the `docker` group.
 - Private key `~/.ssh/berberry5` has no passphrase.
 - Ghostty: `xterm-ghostty` terminfo installed in `~/.terminfo` on the Pi (2026-12-16) to fix `missing or unsuitable terminal`. Reinstall with `infocmp -x xterm-ghostty | ssh <pi> -- tic -x -`.
@@ -47,9 +49,16 @@ ssh -t -i ~/.ssh/berberry5 berberrypi5@192.168.2.78 'tmux attach -t ops'
 
 ## Problems found
 
-| Container | State |
-|---|---|
-| `g0c800sssw4480sgocsg0o4g-*` (`gluetin-windscribe`, port `8888`) | unhealthy |
+### gluetin-windscribe (fixed 2026-12-16)
+
+- The Dockerfile health check got `401` from Gluetun's control server; the VPN itself worked. Now uses `/gluetun-entrypoint healthcheck` and reports healthy.
+- Rollback: image tag `gluetun-windscribe:pre-healthcheck-fix`; original Dockerfile in `~/backups/berberrypi5/` on the Mac (may contain keys).
+- HTTP proxy on `8888` has no password (LAN reachable).
+
+### Exposure
+
+- 2026-12-16: scan from the VPS of the home IP found none of 17 tested TCP ports open.
+- Coolify `sslip.io` domains still use an old home IP (`79.244.152.125`; now `84.177.212.121`, dynamic).
 
 ### Prelive MongoDB (diagnosed 2026-12-16)
 

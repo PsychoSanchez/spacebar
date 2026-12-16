@@ -27,10 +27,13 @@ tags: [memory, tasks]
 
 - [x] Prelive MongoDB reset to an empty database (data not needed).
 - [ ] Decide on database backups (Coolify has none) and pin the Mongo image instead of `mongo:latest`.
-- [ ] Check the unhealthy `gluetin-windscribe` container (port `8888`).
+- [x] Fix `gluetin-windscribe` health check.
+- [x] Install Tailscale on the Pi.
+- [ ] Optional: disable key expiry for `berberrypi5` in the Tailscale admin console.
+- [ ] Fix stale `sslip.io` domains in Coolify.
 - [x] Full system upgrade and reboot (2026-12-16); `rpi-eeprom-update.service` fails only because the bootloader version is frozen.
 - [ ] Optional: `apt autoremove` (25 packages).
-- [ ] Review hardening: passwordless sudo, no firewall, many ports open on the LAN.
+- [ ] Hardening (LAN only): decide on SSH key-only login, unused services, proxy password; passwordless sudo, no firewall.
 - [ ] Enable memory cgroup: add `cgroup_enable=memory cgroup_memory=1` to `/boot/firmware/cmdline.txt` and reboot (interrupts Pi-hole DNS).
 - [x] Coolify API token: enable API access, create token at `/security/api-tokens` (`read`, `read:sensitive`, `deploy`), save to Bitwarden, add CLI context `berberrypi5` (see [[Coolify CLI]]), run `coolify context verify`.
 - [x] Fill the gaps in [[Dokploy Migration Plan]] via the CLI (git sources, env var names, health checks).
@@ -38,7 +41,7 @@ tags: [memory, tasks]
 - [ ] Decide fate of stopped resources: `invidious-stack` and standalone `mongo:7` database `tkc0ow4cc4k4wwwoo88s4k8w`.
 - [ ] Decide on migrating to Dokploy (go/no-go gate in [[Dokploy Migration Plan]]).
 - [ ] Stop publishing MongoDB `27017` and Traefik dashboard `8080` to the LAN.
-- [ ] Close the old `ops` tmux session on the VPS (blocked: tailnet SSH timed out from the Mac).
+- [x] Close the old `ops` tmux session on the VPS.
 
 ## OpenCode
 
