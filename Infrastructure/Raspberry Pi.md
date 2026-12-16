@@ -98,17 +98,9 @@ Undo: `sudo systemctl enable --now <unit>`; desktop: `sudo systemctl set-default
 - 2026-12-16: `Prelive Bloq Planner` stopped at the user's request (app and MongoDB; volume kept). Start: `coolify app start jokoosssgow8c00osc00kok0`.
 - `docker stats` reports `0B` memory: per-container memory accounting is off, so use `ps` to compare memory use.
 
-## Inventory and public routes (2026-12-16)
+## Inventory (2026-12-16)
 
-`cloudflared` (remotely managed tunnel) publishes, despite no open router ports:
-
-| Hostname | Target | Response |
-|---|---|---|
-| `coolify.psychosanchez.com` | `:8000` | Coolify login page, no Cloudflare Access redirect |
-| `github-webhook.psychosanchez.com` | `:8000` | same Coolify login page |
-| `bolt-wrapped-2025.alexaronov.work` | `:3333` | 200 |
-| `prelive-bloq-planner.psychosanchez.com` | `:3001` | 502 (app stopped) |
-| `yt.psychosanchez.com` | `:3322` | 502 (`invidious-stack` exited) |
+Public routes are listed in [[Cloudflare]].
 
 - In use: Coolify, Pi-hole, `kaafix-rs` (depends on Gluetun, Dragonfly, MinIO).
 - `kaafix-rs` currently logs `MinIO client not initialized`. MinIO writes to `/miniodata` inside the container while the volume is mounted at `/data`, so its objects are lost on redeploy.

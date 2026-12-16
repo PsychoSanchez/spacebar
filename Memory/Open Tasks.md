@@ -26,7 +26,9 @@ tags: [memory, tasks]
 ## Raspberry Pi (local app runner)
 
 - [ ] Delete `invidious-stack`, `Prelive Bloq Planner`, bolt-wrapped-2025 and standalone MongoDB in Coolify.
-- [ ] Protect or remove the public Coolify hostnames in Cloudflare; remove routes for deleted apps.
+- [x] Put Coolify behind Cloudflare Access, limit the webhook route, remove dead routes.
+- [ ] Confirm sign-in at `coolify.psychosanchez.com` with the emailed code.
+- [ ] Push-to-deploy: add GitHub repo webhooks pointing to `github-webhook.psychosanchez.com/webhooks/source/github/events/manual`.
 
 - [x] Prelive MongoDB reset to an empty database (data not needed).
 - [ ] Decide on database backups (Coolify has none) and pin the Mongo image instead of `mongo:latest`.

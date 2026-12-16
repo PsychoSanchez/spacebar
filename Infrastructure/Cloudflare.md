@@ -8,19 +8,21 @@ tags: [infrastructure, cloudflare, tunnel]
 
 Managed through the project-scoped MCP server, see [[OpenCode]].
 
-## State (read 2026-12-16, nothing changed)
+## State (changed and verified 2026-12-16)
 
-- Zones: `psychosanchez.com`, `alexaronov.work`
-- Zero Trust org `alexaronov.cloudflareaccess.com`; login method: one-time PIN; **no Access applications**
+- Zones: `psychosanchez.com`, `alexaronov.work` (no DNS tunnel records left in the latter)
+- Zero Trust org `alexaronov.cloudflareaccess.com`; login method: one-time PIN
+- Access app `Coolify` on `coolify.psychosanchez.com`, policy `Coolify owner` (one allowed email), 24 h sessions
 
-| Tunnel | Status | Routes |
+| Tunnel | Route | Protection |
 |---|---|---|
-| `berberrypi5` | healthy | `coolify.`, `github-webhook.`, `prelive-bloq-planner.`, `yt.` (`psychosanchez.com`), `bolt-wrapped-2025.alexaronov.work` |
-| `contabo-blinked` | healthy | `bloq-planner.psychosanchez.com` |
-| `bloq-planner-ber6` | down | `food-skus-stats.psychosanchez.com` |
+| `berberrypi5` | `coolify.psychosanchez.com` → `:8000` | Cloudflare Access |
+| `berberrypi5` | `github-webhook.psychosanchez.com` → `:8000` | only `^/webhooks/source/github/events(/manual)?$`, otherwise 404 |
+| `contabo-blinked` | `bloq-planner.psychosanchez.com` | unchanged |
 
-- Dangling DNS (tunnel not listed): `bloq-planner-1.`, `food-sku-stats.psychosanchez.com`
-- Coolify has no GitHub App; none of its 6 recorded deployments came from a webhook.
+- Keep the webhook path rule fully anchored: with `^/webhooks/`, `/webhooks/../login` reached the Coolify login.
+- Removed: DNS for `prelive-bloq-planner`, `yt`, `bolt-wrapped-2025`, `bloq-planner-1`, `food-sku-stats`, `food-skus-stats`; tunnel `bloq-planner-ber6`.
+- Previous settings: `~/backups/berberrypi5/cloudflare-before-20261216.json` on the Mac.
 
 ## Related
 
