@@ -45,7 +45,6 @@ ssh -t -i ~/.ssh/berberry5 berberrypi5@192.168.2.78 'tmux attach -t ops'
 
 - Coolify 4.7.11 (UI on port `8000`) with `coolify-db`, `coolify-redis`, `coolify-sentinel`, `coolify-proxy` (Traefik v3.6 on `80`/`443`/`8080`)
 - Pi-hole (DNS `53`, `67/udp` published, web `25080`/`25443`)
-- GitHub Actions runner `actions.runner.PsychoSanchez-bloq-planner.berberrypi5`
 - `cloudflared` (host service)
 - Coolify-deployed containers on ports `3001`, `3333`, `7788`, `8888`, `9000-9001`, plus a Dragonfly instance
 
@@ -54,7 +53,7 @@ ssh -t -i ~/.ssh/berberry5 berberrypi5@192.168.2.78 'tmux attach -t ops'
 ### gluetin-windscribe (fixed 2026-12-16)
 
 - The Dockerfile health check got `401` from Gluetun's control server; the VPN itself worked. Now uses `/gluetun-entrypoint healthcheck` and reports healthy.
-- Rollback: image tag `gluetun-windscribe:pre-healthcheck-fix`; original Dockerfile in `~/backups/berberrypi5/` on the Mac (may contain keys).
+- Rollback image was removed by the 2026-12-16 cleanup; original Dockerfile in `~/backups/berberrypi5/` on the Mac (may contain keys).
 - HTTP proxy on `8888` has no password (LAN reachable).
 - **In use by `kaafix-rs`** (`GLUETUN_PROXY=http://gluetun.internal:8888`, open connection confirmed 2026-12-16). Do not stop it without checking.
 
@@ -114,4 +113,11 @@ Undo: `sudo systemctl enable --now <unit>`; desktop: `sudo systemctl set-default
 - In use: Coolify, Pi-hole, `kaafix-rs` (depends on Gluetun, Dragonfly, MinIO).
 - `kaafix-rs` currently logs `MinIO client not initialized`. MinIO writes to `/miniodata` inside the container while the volume is mounted at `/data`, so its objects are lost on redeploy.
 - GitHub runner: newest job log found is from 2025-12-05.
+
+## Cleanup (2026-12-16)
+
+- Removed: GitHub Actions runner (no workflow used it; GitHub drops the offline entry after 14 days), unused images, test container, old MongoDB files and repair archives. Freed 6.4 GB (16 GB used).
+- Stopped, **awaiting deletion** (CLI token has no delete permission): `invidious-stack`, `Prelive Bloq Planner`, `precious-puma` (bolt-wrapped-2025), standalone MongoDB.
+- Coolify database dump before cleanup: `~/backups/berberrypi5/coolify-db-before-cleanup-20261216.dump` on the Mac (contains secrets).
+- No Cloudflare CLI or MCP configured. Option: official API MCP server `https://mcp.cloudflare.com/mcp` (OAuth, selectable permissions).
 
