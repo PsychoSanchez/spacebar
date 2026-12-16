@@ -26,9 +26,19 @@ tags: [workstation, opencode, tools]
 |---|---|---|
 | `bitwarden` | disabled | `/opt/homebrew/bin/npx -y @bitwarden/mcp-server@2026.7.0`; has `"disabled": true` |
 | `playwright` | disabled | `npx @playwright/mcp@latest`; `"disabled": true` |
+| `github` | disabled | remote `https://api.githubcopilot.com/mcp/`, `oauth: false`, header `Authorization: Bearer {env:GITHUB_PERSONAL_ACCESS_TOKEN}`, `"disabled": true` |
 
-- Both can be enabled by setting `"disabled": false` or removing the field.
+- All can be enabled by setting `"disabled": false` or removing the field.
 - Bitwarden MCP was verified connected (59 tools) before being disabled.
+- GitHub added 2026-12-16; waiting for a GitHub PAT in env `GITHUB_PERSONAL_ACCESS_TOKEN` (hosted endpoint does not support DCR/OAuth in OpenCode; GitHub's install guide recommends PAT + `oauth: false`). To enable:
+
+```bash
+export GITHUB_PERSONAL_ACCESS_TOKEN=<PAT>
+opencode service restart   # ensure env is visible to service
+# then set github "disabled": false in opencode.json
+```
+
+- Optional: limit GitHub toolsets via `X-MCP-Toolsets` header to reduce context/tool count (e.g. `repos,issues,pull_requests`).
 
 ## Permissions (added 2026-12-16)
 

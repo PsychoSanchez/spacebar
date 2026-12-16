@@ -46,3 +46,7 @@ tags: [memory, decisions]
 - **Decision:** Add user-scoped HTTP MCP `github` at `https://api.githubcopilot.com/mcp/`, list `github` in `disabledMcpServers` for all known Claude Code projects (including `spaceber`).
 - **Why:** User requested disabled-by-default; Claude Code's disable toggle is per project in `~/.claude.json`, so all known projects were updated. GitHub hosted MCP needs a PAT header (no DCR/OAuth support in Claude Code); auth can be added when enabling.
 - **Caveat:** New projects not yet in `~/.claude.json` start enabled; disable via `/mcp` there.
+
+### GitHub MCP in OpenCode disabled pending PAT
+- **Decision:** Add global OpenCode remote MCP `github` (`https://api.githubcopilot.com/mcp/`, `oauth: false`, PAT from `{env:GITHUB_PERSONAL_ACCESS_TOKEN}`, `"disabled": true`).
+- **Why:** GitHub hosted endpoint rejects OAuth/DCR in OpenCode; PAT required. No token available at setup time, so default disabled to avoid failed server attempts and tool-catalog noise. Enable after setting env var and restarting OpenCode service.
