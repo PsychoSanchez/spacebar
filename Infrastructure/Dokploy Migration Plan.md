@@ -7,7 +7,7 @@ tags: [infrastructure, raspberry-pi, coolify, dokploy, migration]
 
 # Dokploy migration plan (draft)
 
-Draft plan for moving [[Raspberry Pi]] workloads from Coolify 4.7.11 to Dokploy. **No decision to migrate has been made.** Coolify stays for now; agent access goes through [[Coolify CLI]] first.
+Draft plan for moving [[Raspberry Pi]] workloads from Coolify 4.7.11 to Dokploy. **No decision to migrate has been made.** Coolify stays for now; agent access goes through [[Coolify CLI]] (connected 2026-12-16).
 
 ## Why (and why not)
 
@@ -30,7 +30,33 @@ Draft plan for moving [[Raspberry Pi]] workloads from Coolify 4.7.11 to Dokploy.
 
 **Outside Coolify (unaffected by the migration):** `cloudflared` host service (token-based tunnel; ingress rules live in the Cloudflare dashboard), GitHub Actions runner `actions.runner.PsychoSanchez-bloq-planner.berberrypi5`.
 
-**Still to collect via `coolify-cli` once the API token exists:** git repo/branch/build pack per app, env vars (incl. sensitive), health checks, domains/TLS settings, scheduled tasks, backup configs, which public hostnames the Cloudflare tunnel routes to which port.
+**Not running (found via CLI, 2026-12-16):**
+
+| Coolify project | Resource | Type | State |
+|---|---|---|---|
+| invidious | `invidious-stack` (invidious, companion, invidious-db) | service | exited — decide whether to migrate or drop |
+| (unassigned) | `mongodb-database-tkc0ow4cc4k4wwwoo88s4k8w` | standalone MongoDB, `mongo:7`, not public | exited:unhealthy — likely an earlier Mongo attempt; confirm and drop |
+
+### Build sources (from `coolify app get`, 2026-12-16)
+
+| App | UUID | Source | Build pack | Notes |
+|---|---|---|---|---|
+| Prelive Bloq Planner | `jokoosssgow8c00osc00kok0` | `git@github.com:PsychoSanchez/bloq-planner.git` `main` | docker compose `/docker-compose.prelive.yml` | Deploy key via Coolify private key; fqdn set in compose (`SERVICE_FQDN_APP`) |
+| kaafix-rs | `ss440soko8wckg8kc004ow8c` | `git@github.com:PsychoSanchez/kaafix.git` `main` | Dockerfile `/Dockerfile` | `7788:3000`; health path `/health` (check disabled) |
+| minio | `aw0g0gcw8ss8044s0o4osows` | **inline Dockerfile stored in Coolify** (no git) | dockerfile | Export the Dockerfile text before migrating |
+| gluetin-windscribe | `g0c800sssw4480sgocsg0o4g` | **inline Dockerfile stored in Coolify** (no git) | dockerfile | Unhealthy; export the Dockerfile; no env vars |
+| bolt-wrapped-2025 | `ys0cksg0ow4wwww4wo4g4sko` | `git@github.com:PsychoSanchez/bolt-team-wrapped-2025.git` `main` | Dockerfile `/Dockerfile` | `3333:3333`; no env vars |
+
+- Coolify-level health checks are **disabled on all apps**; no memory limits set anywhere.
+- Git repos are private SSH URLs: Dokploy needs a deploy key or GitHub App for each.
+
+### Env var names (values stay in Coolify / Bitwarden)
+
+- **bloq-planner prelive (31):** auth (`NEXTAUTH_*`, `GITHUB_ID/SECRET`, `GOOGLE_CLIENT_*`), Mongo (`MONGODB_*`, `MONGO_INITDB_*`), `ENCRYPTION_KEY`, `INVITE_CODE_SECRET`, Sentry (`SENTRY_*`), backups (`BACKUP_DIR`, `RETENTION_DAYS`), feature flags (`NEXT_PUBLIC_*`), session limits, `SERVICE_FQDN_APP`/`SERVICE_URL_APP` (Coolify magic vars — replace in Dokploy).
+- **kaafix-rs (8):** `MINIO_*` (endpoint, bucket, region, keys), `REDIS_URL` (Dragonfly), `GLUETUN_PROXY`, `KAA_BASE_URL` — internal hostnames will change in Dokploy.
+- **minio (2):** `MINIO_ROOT_USER`, `MINIO_ROOT_PASSWORD`.
+
+**Still to collect:** inline Dockerfiles for minio and gluetun; which public hostnames the Cloudflare tunnel routes to which port (dashboard); Pi-hole service compose; whether Dragonfly holds anything that must survive.
 
 ## Approach
 

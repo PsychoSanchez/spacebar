@@ -16,6 +16,7 @@ Official CLI for the Coolify API, used for agent-driven handling of the [[Raspbe
 ## Configuration
 
 - Config file: `~/.config/coolify/config.json` (mode `0600`, outside this vault). Contains contexts **with tokens in plaintext** — never copy it here.
+- Context `berberrypi5` → `http://192.168.2.78:8000`, **default**; added 2026-12-16, `coolify context verify` → connection OK, auth valid, Coolify 4.7.11. Token scopes: `read`, `read:sensitive`, `deploy`; copy in Bitwarden.
 - Default placeholder contexts created on first run: `cloud` (empty token), `localhost` (dummy token).
 - Target instance: `http://192.168.2.78:8000` (LAN only). `GET /api/health` → `OK`; `/api/v1/*` requires a bearer token.
 - No `COOLIFY_TOKEN` env var exists; the token comes from the context or `--token`.
