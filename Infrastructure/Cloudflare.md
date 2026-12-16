@@ -12,7 +12,7 @@ Managed through the project-scoped MCP server, see [[OpenCode]].
 
 - Zones: `psychosanchez.com`, `alexaronov.work` (no DNS tunnel records left in the latter)
 - Zero Trust org `alexaronov.cloudflareaccess.com`; login method: one-time PIN
-- Access app `Coolify` on `coolify.psychosanchez.com`, policy `Coolify owner` (one allowed email), 24 h sessions
+- Access app `Coolify` on `coolify.psychosanchez.com`, policy `Coolify owner` (two allowed emails: owner plus a `mozmail.com` relay alias), 24 h sessions
 
 | Tunnel | Route | Protection |
 |---|---|---|

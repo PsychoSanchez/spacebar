@@ -56,6 +56,6 @@ tags: [memory, decisions]
 - **Why:** Dokploy (Next.js + Postgres + Redis + Traefik, Swarm) has about the same idle footprint as Coolify (~0.6–0.8 GB measured), so switching saves no resources; migration is fully manual. The biggest memory user is an app (~1.4 GB Next.js). Rust options considered: Komodo (needs Mongo/FerretDB) and Kamal (CLI-only, Ruby + Go proxy) — kept as alternatives.
 
 ### Coolify behind Cloudflare Access (2026-12-16)
-- **Decision:** `coolify.psychosanchez.com` requires Cloudflare Access (one-time PIN, single allowed email); `github-webhook.psychosanchez.com` serves only the two GitHub webhook paths.
+- **Decision:** `coolify.psychosanchez.com` requires Cloudflare Access (one-time PIN, two allowed emails); `github-webhook.psychosanchez.com` serves only the two GitHub webhook paths.
 - **Why:** the tunnel exposed the Coolify login to the internet; push-to-deploy should keep working.
 
