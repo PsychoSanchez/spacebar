@@ -25,9 +25,9 @@ tags: [memory, tasks]
 
 ## Raspberry Pi (local app runner)
 
-- [ ] Prelive MongoDB: decide between a fresh empty database and deeper recovery (rebuild from collection files).
-- [ ] Set up database backups (Coolify has none) and pin the Mongo image instead of `mongo:latest`.
-- [ ] Check the unhealthy `lego-planner:prelive` app and port `8888` container.
+- [x] Prelive MongoDB reset to an empty database (data not needed).
+- [ ] Decide on database backups (Coolify has none) and pin the Mongo image instead of `mongo:latest`.
+- [ ] Check the unhealthy `gluetin-windscribe` container (port `8888`).
 - [ ] Apply pending updates (532) and check failed `rpi-eeprom-update.service`; reboot interrupts Pi-hole DNS.
 - [ ] Review hardening: passwordless sudo, no firewall, many ports open on the LAN.
 - [ ] Close the old `ops` tmux session on the VPS (blocked: tailnet SSH timed out from the Mac).

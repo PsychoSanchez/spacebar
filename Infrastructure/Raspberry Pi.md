@@ -43,18 +43,16 @@ ssh -t -i ~/.ssh/berberry5 berberrypi5@192.168.2.78 'tmux attach -t ops'
 
 | Container | State |
 |---|---|
-| `mongodb-jokoosssgow8c00osc00kok0-*` (`mongo:latest`) | crash loop, exit 133, 24708 restarts, not OOM |
-| `app-jokoosssgow8c00osc00kok0-*` (`lego-planner:prelive`) | unhealthy |
-| `g0c800sssw4480sgocsg0o4g-*` (port `8888`) | unhealthy |
+| `g0c800sssw4480sgocsg0o4g-*` (`gluetin-windscribe`, port `8888`) | unhealthy |
 
 ### Prelive MongoDB (diagnosed 2026-12-16)
 
 - Cause: checksum failure in `WiredTiger.wt` (20 KB block at offset 69632). Not the 16K page size.
 - Data files last changed 2026-10-21; 12 collection files, ~350 KB in total.
-- Container **stopped** 2026-12-16. The app cannot resolve `mongodb` while it is down.
+- **Resolved 2026-12-16:** data not needed, so started an empty database; app login OK and app healthy. Old files are in `corrupt-20261216/` inside the volume (459 MB).
 - `mongod --repair` on a copy failed (`Unable to find metadata for file:index-...`). Original volume not modified.
 - Archive: `~/backups/mongodb-prelive-20261216-2123.tar.gz` on the Pi and `~/backups/berberrypi5/` on the Mac (SHA-256 verified).
-- Leftover: volume `spaceber-mongo-repair-20261216-2123` (repair copy), script `~/spaceber/mongo-backup-repair.sh`.
+- Repair copy volume removed. Old archives and `corrupt-20261216/` can be deleted when no longer wanted.
 - Coolify has no scheduled database backups.
 
 ## Related
