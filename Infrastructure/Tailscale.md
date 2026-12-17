@@ -16,6 +16,7 @@ tags: [infrastructure, tailscale, network]
 | Name | Tailnet IP | OS | Notes |
 |---|---|---|---|
 | `vmd188874` / `contabo-blinked` | `100.95.182.41` | Linux | Contabo VPS; `tailscale 1.106.6` |
+| `berberrypi5` | `100.123.58.31` | Linux | Raspberry Pi; `tailscale 1.106.6`, `--accept-dns=false`, see [[Raspberry Pi]] |
 | `aleksandrs-macbook-pro` | `100.93.149.97` | macOS | MacBook Pro; app `1.106.6` via Homebrew cask `tailscale-app` |
 
 - Connection verified direct (`direct [2a02:c207:3018:8874::1]:41641`), not DERP-relayed.
@@ -43,7 +44,3 @@ sudo ufw allow in on tailscale0
 
 - Tailnet Lock to reduce trust in the hosted coordination server.
 - Custom DERP only if relay sovereignty is needed.
-
-## Added 2026-12-16
-
-- `berberrypi5`: `100.123.58.31`, `--accept-dns=false`, see [[Raspberry Pi]].

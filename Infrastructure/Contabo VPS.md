@@ -27,7 +27,7 @@ ssh -i ~/.ssh/blinked blinked@100.95.182.41
 - Shared tmux session:
 
 ```bash
-ssh -t -i ~/.ssh/blinked blinked@100.95.182.41 'tmux attach -t ops'
+ssh -t -i ~/.ssh/blinked blinked@100.95.182.41 'tmux new -A -s ops'
 ```
 
 - Emergency fallback: Contabo web VNC console.

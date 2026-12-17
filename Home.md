@@ -14,7 +14,8 @@ Operations memory vault: what we manage, what we changed, why, and what comes ne
 - [[Context]] — people, machines, access paths, working conventions
 - [[Decisions]] — choices made and their rationale
 - [[Open Tasks]] — unresolved items and next steps
-- [[2026-12-16]] — first journal entry (VPS, Tailscale, OpenCode, Bitwarden, LAN, vault)
+- [[2026-12-16]] — first journal entry (VPS, Tailscale, Pi, Cloudflare, OpenCode, Bitwarden, vault)
+- [[2026-12-17]] — documentation refresh
 
 ## Infrastructure
 
@@ -39,6 +40,10 @@ Operations memory vault: what we manage, what we changed, why, and what comes ne
 # VPS over Tailscale (public port 22 is closed)
 ssh -i ~/.ssh/blinked blinked@100.95.182.41
 
-# Shared tmux session on the VPS
-ssh -t -i ~/.ssh/blinked blinked@100.95.182.41 'tmux attach -t ops'
+# Shared tmux session on the VPS (created if missing)
+ssh -t -i ~/.ssh/blinked blinked@100.95.182.41 'tmux new -A -s ops'
+
+# Raspberry Pi
+ssh berberrypi5@192.168.2.78
+ssh -t berberrypi5@192.168.2.78 'tmux new -A -s ops'
 ```

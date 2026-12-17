@@ -6,92 +6,87 @@ tags: [infrastructure, raspberry-pi, self-hosting]
 
 # Raspberry Pi (`berberrypi5`)
 
-Target role: local self-hosted app runner.
+Role: local self-hosted app runner. State checked 2026-12-17.
 
 ## Access
 
 ```bash
-ssh -i ~/.ssh/berberry5 berberrypi5@192.168.2.78
-ssh -t -i ~/.ssh/berberry5 berberrypi5@192.168.2.78 'tmux attach -t ops'
+ssh berberrypi5@192.168.2.78                      # LAN, Bitwarden agent key
+ssh -i ~/.ssh/berberry5 berberrypi5@192.168.2.78  # key file
+ssh -o HostKeyAlias=192.168.2.78 berberrypi5@100.123.58.31   # tailnet
+ssh -t berberrypi5@192.168.2.78 'tmux new -A -s ops'         # shared tmux session
 ```
 
-- Tailscale 1.106.6 (installed 2026-12-16): `100.123.58.31`, `--accept-dns=false` (the Pi runs Pi-hole), node key expires 2027-06-14.
-- Over the tailnet: `ssh -o HostKeyAlias=192.168.2.78 -i ~/.ssh/berberry5 berberrypi5@100.123.58.31`
-- SSH is **key-only** since 2026-12-16 (`/etc/ssh/sshd_config.d/00-spaceber-hardening.conf`); `root` is key-only for Coolify. Console login still takes a password.
-- Bitwarden SSH agent key `berberrypi5` verified, so `ssh berberrypi5@192.168.2.78` works without `-i`.
-- Unknown second key (`SHA256:VJkU+mwVL9euWkBztcaapdaFyStHLdtDZMUgVqVa7q8`, not a Coolify key) removed 2026-12-16; previous file is `~/.ssh/authorized_keys.bak-20261216` on the Pi.
+- SSH is **key-only** (`/etc/ssh/sshd_config.d/00-spaceber-hardening.conf`). `root` accepts only Coolify's key. Console login still takes a password.
+- The user accepts one key (`berberrypi5`). An unknown second key (`SHA256:VJkU+mwVL9euWkBztcaapdaFyStHLdtDZMUgVqVa7q8`) was removed; previous file: `~/.ssh/authorized_keys.bak-20261216`.
 - User `berberrypi5` has **passwordless sudo** and is in the `docker` group.
-- Private key `~/.ssh/berberry5` has no passphrase.
-- Ghostty: `xterm-ghostty` terminfo installed in `~/.terminfo` on the Pi (2026-12-16) to fix `missing or unsuitable terminal`. Reinstall with `infocmp -x xterm-ghostty | ssh <pi> -- tic -x -`.
-- Harmless `setlocale: LC_CTYPE: cannot change locale (UTF-8)` warning comes from the Mac's `LC_CTYPE=UTF-8` being forwarded.
+- Private key `~/.ssh/berberry5` on the Mac has no passphrase.
+- Tailscale 1.106.6, `--accept-dns=false` (the Pi runs Pi-hole), node key expires 2027-06-14.
+- Ghostty: if `missing or unsuitable terminal` appears, run `infocmp -x xterm-ghostty | ssh berberrypi5@192.168.2.78 -- tic -x -`.
+- The `setlocale: LC_CTYPE` warning comes from the Mac forwarding `LC_CTYPE=UTF-8`; harmless.
 
-## Current state (after maintenance, 2026-12-16)
+## System
 
 - Raspberry Pi 5 Model B Rev 1.1, Debian 13 (trixie), kernel `6.18.65+rpt-rpi-2712`
-- Full upgrade done (531 upgraded, 49 new, removed `libcamera0.5` and `pcmanfm`), rebooted, 0 upgradable
-- Docker 29.10.2; 24 GB of 96 GB used; 56.5 °C, `throttled=0x0`
-- `rpi-eeprom-update.service` shows failed: the bootloader version is frozen (`FREEZE_VERSION=1`), so it skips the update. Left as is.
-- 25 packages are autoremovable (not removed)
+- 8 GB RAM (~6.4 GB available), 16 GB of 96 GB disk used
+- 0 upgradable packages, 25 autoremovable
+- `rpi-eeprom-update.service` shows failed because the bootloader version is frozen (`FREEZE_VERSION=1`). Left as is.
 - No `ufw` or `fail2ban`
-- MongoDB 8.x has startup problems on kernels 6.19+ (SERVER-125742); check before a future kernel upgrade
-- Pre-upgrade backup (Coolify DB and `.env`/SSH keys, Pi-hole, package list): `~/backups/pre-upgrade-20261216/` on the Pi and `~/backups/berberrypi5/` on the Mac. Contains secrets; keep out of this vault.
+- Memory cgroup is disabled (`cmdline.txt` lacks `cgroup_enable=memory`), so `docker stats` shows `0B`; use `ps`.
+- MongoDB 8.x has startup problems on kernels 6.19+ (SERVER-125742); check before running it after a kernel upgrade.
 
-## Coolify CLI
+## Running
 
-- `coolify` 1.12.0 on the Mac, default context `berberrypi5` (`http://192.168.2.78:8000`). The API token stays in the CLI's own config.
-- Check with `coolify context verify` and `coolify resource list`.
+10 containers, all healthy:
 
-## Running services
+| Resource | Ports | Notes |
+|---|---|---|
+| Coolify 4.7.11 (`coolify`, `-db`, `-redis`, `-sentinel`) | `8000`, `6001-6002` | manage with [[Coolify CLI]] |
+| `coolify-proxy` (Traefik 3.6) | `80`, `443`, `8080` | |
+| `pihole` | `53`, `67/udp`, `25080`, `25443` | DNS for the LAN |
+| `kaafix-rs` | `7788` | push-to-deploy; uses the three below |
+| `gluetin-windscribe` | `8888` | HTTP proxy, **no password** |
+| `minio` | `9000-9001` | image cache for kaafix |
+| `dragonfly` | internal | cache for kaafix |
 
-- Coolify 4.7.11 (UI on port `8000`) with `coolify-db`, `coolify-redis`, `coolify-sentinel`, `coolify-proxy` (Traefik v3.6 on `80`/`443`/`8080`)
-- Pi-hole (DNS `53`, `67/udp` published, web `25080`/`25443`)
-- `cloudflared` (host service)
-- Coolify-deployed containers on ports `3001`, `3333`, `7788`, `8888`, `9000-9001`, plus a Dragonfly instance
+Host services: `docker`, `cloudflared`, `tailscaled`, `ssh`, `NetworkManager`, `avahi-daemon`.
 
-## Problems found
+## Disabled services
 
-### Prelive MongoDB (history; app since deleted)
+`lightdm` (no display attached; default target is `multi-user.target`), `cups`, `cups-browsed`, `bluetooth`, `ModemManager`, `nfs-blkmap`, `rpcbind`, `wayvnc-control`.
 
-- Cause: checksum failure in `WiredTiger.wt` (20 KB block at offset 69632). Not the 16K page size.
-- Data files last changed 2026-10-21; 12 collection files, ~350 KB in total.
-- **Resolved 2026-12-16:** data not needed, so started an empty database; app login OK and app healthy. Old files are in `corrupt-20261216/` inside the volume (459 MB).
-- `mongod --repair` on a copy failed (`Unable to find metadata for file:index-...`). Original volume not modified.
-- Archive: `~/backups/mongodb-prelive-20261216-2123.tar.gz` on the Pi and `~/backups/berberrypi5/` on the Mac (SHA-256 verified).
-- Repair copy volume removed. Old archives and `corrupt-20261216/` can be deleted when no longer wanted.
-- Coolify has no scheduled database backups.
+Undo: `sudo systemctl enable --now <unit>`; desktop: `sudo systemctl set-default graphical.target && sudo systemctl enable --now lightdm`.
 
-## Agent access and migration
+## Push-to-deploy
 
-- Coolify API reachable at `http://192.168.2.78:8000/api` (health `OK`); managed from the Mac with [[Coolify CLI]] (token pending).
-- Memory cgroup is **disabled** (`cmdline.txt` lacks `cgroup_enable=memory`), so `docker stats` shows `0B` for all containers.
-- Measured 2026-12-16: Coolify stack ~0.6–0.8 GB RSS; largest process is the Next.js app (~1.4 GB). Swap in use (~600 MB).
-- Full resource inventory and a draft move to Dokploy: [[Dokploy Migration Plan]].
+- `kaafix`: push to `main` → GitHub webhook `726026174` → `github-webhook.psychosanchez.com` → Coolify deploys `kaafix-rs`. The secret lives in Coolify and GitHub.
+- Verified 2026-12-16 with a GitHub test push. The repo has no CI workflows, so nothing tests a commit before it deploys.
+
+## Exposure
+
+- Public access goes through the Cloudflare tunnel; routes are in [[Cloudflare]].
+- 2026-12-16: a scan from the VPS found none of 17 tested TCP ports open on the home IP. A port scan does not show tunnel routes.
+- Coolify `sslip.io` domains (gluetin, minio) use an old home IP (`79.244.152.125`; on 2026-12-16 it was `84.177.212.121`, dynamic).
+
+## Known quirks
+
+- **gluetin-windscribe:** the old health check got `401` from Gluetun's control server although the VPN worked. It now uses `/gluetun-entrypoint healthcheck`. `kaafix-rs` depends on the proxy (`GLUETUN_PROXY`); check before stopping it. Original Dockerfile: `~/backups/berberrypi5/gluetun.Dockerfile.orig` on the Mac (may contain keys).
+- **minio:** the server writes to `/miniodata` inside the container while the host directory is mounted at `/data`, so objects are lost when minio is redeployed.
+
+## Removed on 2026-12-16
+
+- Apps: `Prelive Bloq Planner` (with its MongoDB), `precious-puma` (bolt-wrapped-2025), `invidious-stack`, standalone MongoDB; 3 empty Coolify projects; 2 deploy keys (also on GitHub).
+- GitHub Actions runner (no workflow used it), unused images, networks and volumes, desktop remnants. 6.4 GB freed by the file and image cleanup.
+- History: the prelive MongoDB crash loop was a corrupt `WiredTiger.wt`; `mongod --repair` failed and the data was not needed.
+
+## Backups on the Mac
+
+`~/backups/berberrypi5/` — Coolify database dumps, pre-upgrade Coolify/Pi-hole archives, Cloudflare settings before cleanup. Contains secrets; keep out of this vault. No scheduled backups exist.
 
 ## Related
 
 - [[Coolify CLI]]
 - [[Dokploy Migration Plan]]
-
+- [[Cloudflare]]
 - [[Local Network]]
 - [[Contabo VPS]]
-
-## Inventory (2026-12-16)
-
-Public routes are listed in [[Cloudflare]].
-
-- In use: Coolify, Pi-hole, `kaafix-rs` (depends on Gluetun, Dragonfly, MinIO).
-- `kaafix-rs` reconnected to MinIO after the 2026-12-16 redeploy. MinIO writes to `/miniodata` inside the container while the volume is mounted at `/data`, so its objects are lost on redeploy.
-- GitHub runner: newest job log found is from 2025-12-05.
-
-## Cleanup (2026-12-16)
-
-- Removed: GitHub Actions runner (no workflow used it; GitHub drops the offline entry after 14 days), unused images, test container, old MongoDB files and repair archives. Freed 6.4 GB (16 GB used).
-- Coolify leftovers deleted: 4 stopped resources, 3 empty projects, 2 unused deploy keys, 2 app networks. Left: `kaafix` and `pi-hole` projects.
-- Coolify database dump before cleanup: `~/backups/berberrypi5/coolify-db-before-cleanup-20261216.dump` on the Mac (contains secrets).
-- No Cloudflare CLI or MCP configured. Option: official API MCP server `https://mcp.cloudflare.com/mcp` (OAuth, selectable permissions).
-
-## Push-to-deploy
-
-- `kaafix`: a push to `main` on GitHub → webhook `726026174` → `github-webhook.psychosanchez.com` → Coolify deploys `kaafix-rs`. The secret lives in Coolify and GitHub.
-- Verified 2026-12-16 with a GitHub test push: deployment finished, app healthy.
-

@@ -59,3 +59,15 @@ tags: [memory, decisions]
 - **Decision:** `coolify.psychosanchez.com` requires Cloudflare Access (one-time PIN, two allowed emails); `github-webhook.psychosanchez.com` serves only the two GitHub webhook paths.
 - **Why:** the tunnel exposed the Coolify login to the internet; push-to-deploy should keep working.
 
+### Raspberry Pi access and footprint (2026-12-16)
+- **Decision:** SSH key-only; Tailscale installed with `--accept-dns=false`; desktop, printing, Bluetooth, modem, NFS and VNC services disabled.
+- **Why:** the Pi is a headless app runner and runs Pi-hole, so its own DNS settings stay untouched.
+
+### Keep only what is used on the Pi (2026-12-16)
+- **Decision:** delete stopped and unused apps, their data, the GitHub runner and old deploy keys. Keep Coolify, Pi-hole, `kaafix` and what it depends on.
+- **Why:** user request. The prelive Bloq Planner data was not needed; the live site runs on Contabo.
+
+### Push-to-deploy through a narrow public path (2026-12-16)
+- **Decision:** GitHub repo webhooks to `github-webhook.psychosanchez.com`, with the tunnel path rule anchored to the two webhook endpoints.
+- **Why:** a prefix rule allowed `/webhooks/../login` to reach the Coolify login.
+

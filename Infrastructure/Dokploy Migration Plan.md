@@ -9,6 +9,8 @@ tags: [infrastructure, raspberry-pi, coolify, dokploy, migration]
 
 Draft plan for moving [[Raspberry Pi]] workloads from Coolify 4.7.11 to Dokploy. **No decision to migrate has been made.** Coolify stays for now; agent access goes through [[Coolify CLI]] (connected 2026-12-16).
 
+> **Outdated inventory (2026-12-17):** the bloq-planner, bolt-wrapped and invidious resources, the standalone MongoDB and the GitHub runner were deleted on 2026-12-16. Only `kaafix` (app, minio, gluetun, dragonfly) and Pi-hole remain; see [[Raspberry Pi]] and [[Cloudflare]] before using the tables or steps below.
+
 ## Why (and why not)
 
 - **For:** cleaner compose-first UI; first-party API/CLI (and reportedly MCP) for agent-driven deploys; Swarm makes multi-node possible later.
